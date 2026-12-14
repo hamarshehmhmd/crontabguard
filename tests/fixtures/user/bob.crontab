@@ -1,0 +1,9 @@
+MAILTO=bob@example.com,ops@example.com
+TZ="Europe/Berlin"
+LANG=C.UTF-8
+
+@reboot /home/bob/bin/startup.sh
+*/10 * * * * /home/bob/bin/poll
+0 3 * * * /home/bob/bin/backup --password="$BACKUP_PASSWORD"
+0 0 29 2 * /home/bob/bin/leap-day
+0 12 * * * cd /srv/app && /srv/app/manage.py cleanup

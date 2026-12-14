@@ -1,0 +1,7 @@
+# crontabguard: ignore CG020
+0 0 13 * 5 /usr/bin/friday-13th
+
+0 0 * * * echo 50% done  # crontabguard: not an ignore, part of the command
+
+# crontabguard: ignore CG010, cg017
+0 0 * * * ./percent%

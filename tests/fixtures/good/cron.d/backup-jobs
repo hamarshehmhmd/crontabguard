@@ -1,0 +1,29 @@
+# Package crontab with every supported feature.
+SHELL=/bin/bash
+MAILTO=""
+CRON_TZ=Europe/Stockholm
+RANDOM_DELAY=15
+
+# ranges, lists, steps and names
+*/5 * * * * root /usr/bin/healthcheck
+0 0-23/2 * * * backup /usr/local/bin/snapshot --quiet
+30 4 1,15 jan-jun,sep * root /usr/local/bin/report
+0 22 * * MON-FRI root /usr/local/bin/weekday
+5 4 * * sun root echo "run at 5 after 4 every Sunday"
+0 0 * * 0,7 root /usr/local/bin/sunday
+15 14 1 * * root $HOME/bin/monthly
+
+# percent signs must be escaped; the text after the first one goes to stdin
+0 22 * * 1-5 root mail -s "It's 10pm" joe\%Joe,\%\%Where are your kids?\%
+0 4 * * * Sat root d=$(date +\%e) && test $d -ge 8 -a $d -le 14 && echo "2nd Saturday"
+
+@reboot root /usr/local/sbin/on-boot
+@yearly root /usr/local/sbin/yearly
+@annually root /usr/local/sbin/annually
+@monthly root /usr/local/sbin/monthly
+@weekly root /usr/local/sbin/weekly
+@midnight root /usr/local/sbin/midnight
+@hourly www-data /usr/local/bin/hourly
+
+# cronie random minute
+6~15 2 * * * root /usr/local/bin/random-job

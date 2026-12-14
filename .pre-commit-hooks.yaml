@@ -1,0 +1,8 @@
+- id: crontabguard
+  name: crontabguard
+  description: Lint crontabs (/etc/crontab, /etc/cron.d files, user crontabs)
+  entry: crontabguard
+  language: rust
+  files: (^|/)crontab$|(^|/)(cron\.d|crontabs)/[^/]+$|\.(cron|crontab|cron\.d)$
+  pass_filenames: true
+  minimum_pre_commit_version: "2.21.0"

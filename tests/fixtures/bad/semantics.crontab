@@ -1,0 +1,24 @@
+MAILTO=foo bar
+MAILTO=a,,b
+HOME=~
+RANDOM_DELAY=soon
+CRON_TZ=UTC
+0 0 * * * echo "today is $(date +%Y-%m-%d)"
+0 0 * * * echo "escaped $(date +\%Y) is fine"
+0 0 30 2 * /usr/bin/feb30
+0 0 31 4,6 * /usr/bin/apr31
+0 0 29 2 * /usr/bin/leap-day-ok
+0 0 13 * 5 /usr/bin/friday-13th
+0 0 * * * ./scripts/relative.sh
+0 0 * * * bin/relative.sh
+PATH=$HOME/bin:/usr/bin
+0 0 * * * /usr/bin/duplicate
+0 0 * * * /usr/bin/duplicate
+0   0 *  * *    /usr/bin/duplicate
+0 0 * * * root /usr/bin/system-line-pasted
+0 0 * * * /usr/bin/secret --password=hunter2secret
+0 0 * * * env AWS_ACCESS_KEY_ID=AKIAIOSFODNN7EXAMPLE /usr/bin/upload
+0 0 * * * /usr/bin/db --token=$TOKEN
+0 0 * * * /usr/bin/smart “quoted”
+# crontabguard: ignore CG999
+0 0 * * * /usr/bin/unknown-ignore

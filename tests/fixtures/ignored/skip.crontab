@@ -1,0 +1,3 @@
+# crontabguard: ignore-file
+nonsense
+99 99 * * * x

@@ -1,0 +1,7 @@
+# system format mistakes
+0 2 * * * /usr/local/bin/missing-user
+0 3 * * * * root /usr/local/bin/six-fields
+@daily /usr/local/bin/macro-missing-user
+0 4 * * * root
+0 5 * * * 0 /usr/local/bin/numeric-user
+0 6 * * * backup-user /usr/local/bin/ok

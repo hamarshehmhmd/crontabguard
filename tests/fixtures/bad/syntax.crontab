@@ -1,0 +1,26 @@
+# user-format crontab with syntax problems
+this is not a crontab line
+; semicolon comments are not comments
+* * * * /usr/bin/four-fields
+@dailyy /usr/bin/typo
+@hourly
+60 * * * * /usr/bin/minute
+0 24 * * * /usr/bin/hour
+0 0 0 * * /usr/bin/dom-zero
+0 0 * 13 * /usr/bin/month
+0 0 * * 8 /usr/bin/dow
+0 0 * * * 2030 /usr/bin/year-field
+30 5-1 * * * /usr/bin/reversed
+0 0 * * fri-mon /usr/bin/reversed-names
+5/10 * * * * /usr/bin/step-without-range
+*/0 * * * * /usr/bin/step-zero
+*/61 * * * * /usr/bin/step-too-big
+0 0 * january * /usr/bin/long-name
+mon * * * * /usr/bin/name-in-minute
+1,,2 * * * * /usr/bin/empty-list-item
+1- * * * * /usr/bin/open-range
+1-2-3 * * * * /usr/bin/junk
+*2 * * * * /usr/bin/star-junk
+0 0 * * * */usr/bin/star-command
+15~6 * * * * /usr/bin/reversed-random
+~ * * * * /usr/bin/bare-random

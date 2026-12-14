@@ -1,0 +1,25 @@
+[package]
+name = "crontabguard"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Fast offline linter for crontabs: /etc/crontab, /etc/cron.d files, user crontabs and `crontab -l` output, with SARIF and GitHub Actions output. No cron required."
+license = "MIT"
+repository = "https://github.com/hamarshehmhmd/crontabguard"
+homepage = "https://github.com/hamarshehmhmd/crontabguard/blob/main/docs/rules.md"
+readme = "README.md"
+authors = ["Mohammad Hamarsheh"]
+keywords = ["cron", "crontab", "linter", "cron-d", "sarif"]
+categories = ["command-line-utilities", "development-tools"]
+exclude = [".github/", "tests/fixtures/"]
+
+[dependencies]
+clap = { version = "4.6.9", features = ["derive"] }
+globset = "0.4.22"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
